@@ -67,7 +67,7 @@ export default function AuthLayout({
 
             <div className="space-y-4 px-5 py-5">
               <div
-                className={`ml-auto w-fit max-w-[80%] rounded-[9px_9px_3px_9px] px-3.5 py-2 text-[13px] ${styles.primarySoftBgColor}`}
+                className={`ml-auto w-fit max-w-[80%] dark:text-black rounded-[9px_9px_3px_9px] px-3.5 py-2 text-[13px] ${styles.primarySoftBgColor}`}
               >
                 What is the notice period?
               </div>

@@ -246,7 +246,7 @@ export function SignupForm() {
             <Button
               type="submit"
               form="signup-form"
-              className={`h-10 w-full cursor-pointer ${styles.primaryBgColor} ${styles.primaryHoverBgColor}`}
+              className={`h-10 w-full cursor-pointer dark:text-white ${styles.primaryBgColor} ${styles.primaryHoverBgColor}`}
               disabled={loading || !isValid}
             >
               {loading ? (
@@ -267,7 +267,7 @@ export function SignupForm() {
           Already have an account?{" "}
           <Link
             href="/signin"
-            className={`font-medium underline-offset-4 hover:underline ${styles.primaryTextColor}`}
+            className={`font-medium underline-offset-4 dark:text-white hover:underline ${styles.primaryTextColor}`}
           >
             Log in
           </Link>

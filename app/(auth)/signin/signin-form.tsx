@@ -180,7 +180,7 @@ export function SigninForm() {
               type="submit"
               form="signin-form"
               disabled={loading || !isValid}
-              className={`h-10 w-full cursor-pointer ${styles.primaryBgColor} ${styles.primaryHoverBgColor}`}
+              className={`h-10 w-full cursor-pointer dark:text-white ${styles.primaryBgColor} ${styles.primaryHoverBgColor}`}
             >
               {loading ? (
                 <>
@@ -235,7 +235,7 @@ export function SigninForm() {
           Don&apos;t have an account?{" "}
           <Link
             href="/signup"
-            className={`font-medium underline-offset-4 hover:underline ${styles.primaryTextColor} ${loading && "pointer-events-none opacity-50"}`}
+            className={`font-medium underline-offset-4 hover:underline dark:text-white ${styles.primaryTextColor} ${loading && "pointer-events-none opacity-50"}`}
           >
             Sign up
           </Link>

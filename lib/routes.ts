@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   Settings2,
+  User,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -32,6 +33,13 @@ export function Routes() {
     },
     {
       id: 4,
+      title: "User Profile",
+      url: "/profile",
+      icon: User,
+      isActive: pathname.includes("/profile"),
+    },
+    {
+      id: 5,
       title: "Settings",
       url: "/settings",
       icon: Settings2,

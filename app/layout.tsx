@@ -18,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DocuMind",
-  description: "A DocuMind is a RAG chatbot powered by OpenAI's GPT-4.",
+  title: "Documind",
+  description:
+    "A Documind is a RAG chatbot which allows you to interact with your documents.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
