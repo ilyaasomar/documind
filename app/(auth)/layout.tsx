@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText, Files, Lock, Quote } from "lucide-react";
+import { FileText } from "lucide-react";
 import { styles } from "@/app/styles";
 
 export default function AuthLayout({

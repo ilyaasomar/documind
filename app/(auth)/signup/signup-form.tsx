@@ -85,11 +85,16 @@ export function SignupForm() {
         onSuccess: (data) => {
           setLoading(false);
           form.reset();
-          router.push("/onboarding");
+          router.push("/signin");
+          toast.add({
+            type: "success",
+            description: "Please check your email to verify your account.",
+          });
         },
         onError: async (ctx) => {
           setLoading(false);
           form.reset();
+          console.error("Error signing up:", ctx.error);
           toast.add({
             type: "error",
             description: ctx.error.message,

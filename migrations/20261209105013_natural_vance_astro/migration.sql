@@ -1,0 +1,2 @@
+ALTER TABLE "organization" ADD COLUMN "created_by" text;--> statement-breakpoint
+ALTER TABLE "organization" ADD CONSTRAINT "organization_created_by_user_id_fkey" FOREIGN KEY ("created_by") REFERENCES "user"("id") ON DELETE SET NULL;

@@ -136,6 +136,9 @@ export const organization = pgTable("organization", {
     .notNull(), // i store how many bytes every organization use in order to calculate the amount they consumed
   questionsUsed: integer("question_used").default(0).notNull(), // i store how many questions they asked
   usageResetAt: timestamp("usage_reset_at").defaultNow().notNull(), // i store the reset time
+  createdBy: text("created_by").references(() => user.id, {
+    onDelete: "set null",
+  }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
