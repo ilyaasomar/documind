@@ -87,7 +87,7 @@ const ProfileInfo = ({ name, email }: { name: string; email: string }) => {
               className="w-full cursor-not-allowed rounded-md border-[#e3e5e9] bg-[#fafbfc] px-2.5 py-2 text-[13.5px] text-[#6b7280] dark:border-[#2c2c2c] dark:bg-[#141414]"
             />
             <p className="mt-1.5 text-[11.5px] text-[#9ca3af]">
-              Your email is used to sign in and cannot be changed here
+              Your email is used to sign in and cannot be changed.
             </p>
           </div>
         </div>

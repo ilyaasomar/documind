@@ -25,6 +25,7 @@ import { ChevronUp, LogOut, User, User2 } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import PlanUsage from "./plan-usage";
+import { IconLogo, Logo } from "./logo";
 
 const ACTIVE_CLASSES = `bg-primary dark:bg-[#1d4f9c] text-white hover:bg-primary hover:text-white rounded-sm focus:bg-primary focus:text-white active:bg-primary active:text-white data-[state=open]:bg-primary data-[state=open]:text-white`;
 
@@ -55,10 +56,7 @@ export function AppSidebar({ usage }: { usage: UsageProps }) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              //   render={state === "expanded" ? <Logo /> : <LogoIcon />}
-              render={
-                state === "expanded" ? <div>Logo</div> : <div>LogoIcon</div>
-              }
+              render={state === "expanded" ? <Logo /> : <IconLogo />}
             />
           </SidebarMenuItem>
         </SidebarMenu>
@@ -97,47 +95,50 @@ export function AppSidebar({ usage }: { usage: UsageProps }) {
       </SidebarContent>
 
       {/* plan usage */}
-      <PlanUsage consumed_questions={usage} />
+      {state === "expanded" && <PlanUsage consumed_questions={usage} />}
+
       {/* sidebar footer */}
-      <SidebarFooter>
-        <SidebarMenu
-          className={`bg-white border-2 border-muted-foreground/30 dark:bg-[#1d4f9c] text-white rounded-md py-1`}
-        >
-          <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <SidebarMenuButton className="bg-white text-primary dark:bg-[#1d4f9c] hover:bg-white dark:hover:bg-[#1d4f9c]/90 hover:text-primary dark:active:bg-[#1d4f9c]/90 dark:active:text-white dark:data-[state=open]:bg-[#1d4f9c]/90 dark:data-[state=open]:text-white cursor-pointer">
-                    <User2 />
-                    <div className="flex flex-col">
-                      <span className="font-semibold text-md dark:text-white">
-                        {session.data?.user?.name}
-                      </span>
-                      <span className="text-xs dark:text-white">
-                        {session.data?.user?.email}
-                      </span>
-                    </div>
-                    <ChevronUp className="ml-auto dark:text-white" />
-                  </SidebarMenuButton>
-                }
-              />
-              <DropdownMenuContent align="end" className="mb-1">
-                <DropdownMenuItem onClick={() => router.push("/settings")}>
-                  <User className="size-4" />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() => handleLogout()}
-                >
-                  <LogOut className="size-4" />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
+      {state === "expanded" && (
+        <SidebarFooter>
+          <SidebarMenu
+            className={`bg-white border-2 border-muted-foreground/30 dark:bg-[#1d4f9c] text-white rounded-md py-1`}
+          >
+            <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <SidebarMenuButton className="bg-white text-primary dark:bg-[#1d4f9c] hover:bg-white dark:hover:bg-[#1d4f9c]/90 hover:text-primary dark:active:bg-[#1d4f9c]/90 dark:active:text-white dark:data-[state=open]:bg-[#1d4f9c]/90 dark:data-[state=open]:text-white cursor-pointer">
+                      <User2 />
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-md dark:text-white">
+                          {session.data?.user?.name}
+                        </span>
+                        <span className="text-xs dark:text-white">
+                          {session.data?.user?.email}
+                        </span>
+                      </div>
+                      <ChevronUp className="ml-auto dark:text-white" />
+                    </SidebarMenuButton>
+                  }
+                />
+                <DropdownMenuContent align="end" className="mb-1">
+                  <DropdownMenuItem onClick={() => router.push("/settings")}>
+                    <User className="size-4" />
+                    Settings
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    variant="destructive"
+                    onClick={() => handleLogout()}
+                  >
+                    <LogOut className="size-4" />
+                    Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

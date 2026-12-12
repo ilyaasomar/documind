@@ -4,6 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import * as schema from "@/db/schema";
 import { sendEmail } from "./email";
+import { and, eq } from "drizzle-orm";
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
@@ -27,7 +28,7 @@ export const auth = betterAuth({
 
   // send email verification email
   emailVerification: {
-    sendOnSignUp: true,
+    sendOnSignUp: false, // false: because i only send after signup so i handled it in signup form
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
       await sendEmail({

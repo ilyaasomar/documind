@@ -13,7 +13,23 @@ type WorkspaceProps = {
   upload_bytes_limit: number;
   questions_limit: number;
 }[];
-const ShowSettingsData = ({ workspace }: { workspace: WorkspaceProps }) => {
+
+export type MemberProps = {
+  id: string;
+  userId: string;
+  name: string;
+  initials: string;
+  email: string;
+  role: string;
+  createdAt: Date;
+}[];
+const ShowSettingsData = ({
+  workspace,
+  members,
+}: {
+  workspace: WorkspaceProps;
+  members: MemberProps;
+}) => {
   return (
     <div className="flex-1 sm:p-2 overflow-auto">
       <Header title="Settings" description="Workspace, plan and team access" />
@@ -24,7 +40,7 @@ const ShowSettingsData = ({ workspace }: { workspace: WorkspaceProps }) => {
         </div>
         {/* Team members component */}
         <div className="mb-3">
-          <TeamMembers />
+          <TeamMembers members={members} />
         </div>
       </div>
     </div>

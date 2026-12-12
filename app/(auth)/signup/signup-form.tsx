@@ -26,7 +26,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 
-import { signUp } from "@/lib/auth-client";
+import { authClient, signUp } from "@/lib/auth-client";
 import { styles } from "@/app/styles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -82,7 +82,13 @@ export function SignupForm() {
         password: value.password,
       },
       {
-        onSuccess: (data) => {
+        onSuccess: async () => {
+          // i call now send verification
+          await authClient.sendVerificationEmail({
+            email: value.work_email,
+            callbackURL: "/onboarding",
+          });
+
           setLoading(false);
           form.reset();
           router.push("/signin");
@@ -94,7 +100,6 @@ export function SignupForm() {
         onError: async (ctx) => {
           setLoading(false);
           form.reset();
-          console.error("Error signing up:", ctx.error);
           toast.add({
             type: "error",
             description: ctx.error.message,

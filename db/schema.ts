@@ -171,11 +171,8 @@ export const member = pgTable(
       .notNull(),
   },
   (table) => [
-    uniqueIndex("member_organizationId_userId_idx").on(
-      table.organizationId,
-      table.userId,
-    ),
-    index("member_userId_idx").on(table.userId),
+    uniqueIndex("member_userId_idx").on(table.userId),
+    index("member_organizationId_idx").on(table.organizationId),
   ],
 );
 

@@ -13,6 +13,7 @@ export default async function Home() {
     .innerJoin(member, eq(member.organizationId, organization.id))
     .where(eq(member.userId, user.id))
     .limit(1);
+    
   const organization_name = organizations.organization.name;
 
   return (

@@ -9,7 +9,7 @@ export function Navbar() {
   const session = useSession();
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-card/80 px-3 backdrop-blur-md sm:px-4">
-      <SidebarTrigger className="text-muted-foreground" />
+      <SidebarTrigger className="text-muted-foreground cursor-pointer" />
       <div className="flex justify-between w-full">
         <div className=""></div>
 
