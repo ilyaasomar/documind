@@ -63,7 +63,7 @@ export const sendInvitation = async (email: string) => {
     if (existingUser) {
       return {
         error:
-          "This email already has a Documind account. Ask them to use a different email address.",
+          "This email already has a Documind account. Ask to use a different email address.",
       };
     }
 
